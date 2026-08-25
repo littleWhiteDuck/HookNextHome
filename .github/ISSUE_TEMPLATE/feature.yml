@@ -1,0 +1,38 @@
+name: Feature Request / 功能建议
+description: Suggest an improvement or new feature / 提出改进或新功能建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting / 提交前确认
+      options:
+        - label: I searched existing Issues and found no similar request. / 已搜索现有 Issues，确认没有相同或高度重复的建议。
+          required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Background or current problem / 需求背景 / 当前遇到的问题
+    validations:
+      required: true
+
+  - type: textarea
+    id: requested-feature
+    attributes:
+      label: Requested feature or improvement / 希望增加或改进的功能
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-usage
+    attributes:
+      label: Expected behavior or usage / 期望行为或使用方式
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives, references, or notes (optional) / 其他方案、参考或补充说明（选填）

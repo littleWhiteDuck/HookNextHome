@@ -1,0 +1,72 @@
+name: Bug Report / 问题反馈
+description: Report a reproducible problem / 反馈可复现问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting / 提交前确认
+      options:
+        - label: I searched existing Issues and found no duplicate. / 已搜索现有 Issues，确认没有重复问题。
+          required: true
+        - label: I can reproduce this on a recent version. / 我已在较新版本中复现此问题。
+          required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: HookNext version / HookNext 版本
+      placeholder: e.g. 1.0.0 / 例如 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: android-version
+    attributes:
+      label: Android / system version / Android / 系统版本
+      placeholder: e.g. Android 14 / HyperOS 1.0
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device or ROM (optional) / 设备或 ROM 信息（选填）
+      placeholder: e.g. Pixel 8 / official ROM
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 问题描述
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. …
+        2. …
+        3. …
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 预期行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots, or screen recordings (optional) / 日志、截图或录屏（选填）
+      description: Please remove sensitive data before uploading. / 请脱敏后再上传。
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context (optional) / 其他补充信息（选填）
