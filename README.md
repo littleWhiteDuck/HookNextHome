@@ -10,6 +10,35 @@ HookNext 是 [SimpleHook](https://github.com/littleWhiteDuck/SimpleHook) 的全�
 
 > Hook 会改变目标应用的运行过程。请只在自有设备、自有应用或已获得明确授权的测试环境中使用。记录内容可能包含账号、令牌、输入数据、文件内容或密钥材料，请妥善保护。不要将 HookNext 用于绕过付费、访问控制、反作弊或其他安全机制。
 
+## 界面预览
+
+以下截图来自当前 HookNext Android 客户端，覆盖首页、配置、扩展、记录和设置等主要流程。
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="screenshots/home-extension-config.webp"><img src="screenshots/home-extension-config.webp" alt="首页扩展配置" width="220"></a><br><sub>首页 · 扩展配置</sub></td>
+<td align="center"><a href="screenshots/custom-hook-editor.webp"><img src="screenshots/custom-hook-editor.webp" alt="自定义 Hook 编辑器" width="220"></a><br><sub>自定义 Hook 编辑器</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/extension-config-detail.webp"><img src="screenshots/extension-config-detail.webp" alt="扩展配置详情" width="220"></a><br><sub>扩展配置详情</sub></td>
+<td align="center"><a href="screenshots/settings.webp"><img src="screenshots/settings.webp" alt="设置首页" width="220"></a><br><sub>设置首页</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/record-summary.webp"><img src="screenshots/record-summary.webp" alt="记录分类汇总" width="220"></a><br><sub>记录分类汇总</sub></td>
+<td align="center"><a href="screenshots/record-card-view.webp"><img src="screenshots/record-card-view.webp" alt="记录卡片样式" width="220"></a><br><sub>记录卡片样式</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/record-detail-card-view.webp"><img src="screenshots/record-detail-card-view.webp" alt="记录详情卡片" width="220"></a><br><sub>记录详情卡片</sub></td>
+<td align="center"><a href="screenshots/record-text-view.webp"><img src="screenshots/record-text-view.webp" alt="记录文本样式" width="220"></a><br><sub>记录文本样式</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/home-custom-config-actions.webp"><img src="screenshots/home-custom-config-actions.webp" alt="自定义配置操作菜单" width="220"></a><br><sub>自定义配置操作菜单</sub></td>
+<td align="center"><a href="screenshots/home-custom-config-compact-menu.webp"><img src="screenshots/home-custom-config-compact-menu.webp" alt="自定义配置紧凑菜单" width="220"></a><br><sub>自定义配置紧凑菜单</sub></td>
+</tr>
+</table>
+</div>
+
 ## 文档导航
 
 - [HookNext 与 SimpleHook](#hooknext-与-simplehook)

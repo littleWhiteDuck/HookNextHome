@@ -10,6 +10,35 @@ HookNext is the fully upgraded successor to [SimpleHook](https://github.com/litt
 
 > Hooks change how target apps run. Use HookNext only on your own devices and apps or in environments where you have explicit authorization. Records may contain accounts, tokens, user input, file contents, or cryptographic material. Protect them accordingly. Do not use HookNext to bypass payment, access-control, anti-cheat, or other security systems.
 
+## Screenshots
+
+These screenshots come from the current HookNext Android client and cover the main home, configuration, extension, records, and settings flows.
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="screenshots/home-extension-config.webp"><img src="screenshots/home-extension-config.webp" alt="Home extension configurations" width="220"></a><br><sub>Home · extension configurations</sub></td>
+<td align="center"><a href="screenshots/custom-hook-editor.webp"><img src="screenshots/custom-hook-editor.webp" alt="Custom hook editor" width="220"></a><br><sub>Custom hook editor</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/extension-config-detail.webp"><img src="screenshots/extension-config-detail.webp" alt="Extension configuration details" width="220"></a><br><sub>Extension configuration details</sub></td>
+<td align="center"><a href="screenshots/settings.webp"><img src="screenshots/settings.webp" alt="Settings home" width="220"></a><br><sub>Settings home</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/record-summary.webp"><img src="screenshots/record-summary.webp" alt="Record summary" width="220"></a><br><sub>Record summary</sub></td>
+<td align="center"><a href="screenshots/record-card-view.webp"><img src="screenshots/record-card-view.webp" alt="Record card view" width="220"></a><br><sub>Record card view</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/record-detail-card-view.webp"><img src="screenshots/record-detail-card-view.webp" alt="Record detail card" width="220"></a><br><sub>Record detail card</sub></td>
+<td align="center"><a href="screenshots/record-text-view.webp"><img src="screenshots/record-text-view.webp" alt="Record text view" width="220"></a><br><sub>Record text view</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/home-custom-config-actions.webp"><img src="screenshots/home-custom-config-actions.webp" alt="Custom configuration action menu" width="220"></a><br><sub>Custom configuration action menu</sub></td>
+<td align="center"><a href="screenshots/home-custom-config-compact-menu.webp"><img src="screenshots/home-custom-config-compact-menu.webp" alt="Compact custom configuration menu" width="220"></a><br><sub>Compact custom configuration menu</sub></td>
+</tr>
+</table>
+</div>
+
 ## Contents
 
 - [HookNext and SimpleHook](#hooknext-and-simplehook)
