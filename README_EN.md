@@ -2,606 +2,317 @@
 
 [中文](README.md) | **English**
 
-This repository is HookNext's user-facing guide and feature documentation for installation, configuration, debugging, and migration. It does not contain the Android client source code. Feature descriptions track the current HookNext implementation; when an installed version differs, refer to that release's notes and in-app UI.
+### [Website and user guide · hooknext.me](https://hooknext.me/en)
 
-HookNext is a visual Xposed module manager and runtime analysis tool for Android. It lets users configure method, argument, return-value, and field hooks without writing an Xposed module, then inspect and manage the results from the Android app, a LAN web interface, or an MCP client.
+[Download](https://github.com/littleWhiteDuck/HookNextHome/releases) · [First Hook](https://hooknext.me/en/docs/getting-started/first-hook) · [Roadmap](https://hooknext.me/en/docs/roadmap)
 
-HookNext is the fully upgraded successor to [SimpleHook](https://github.com/littleWhiteDuck/SimpleHook). It keeps SimpleHook's central idea of expressing hooks as configuration while redesigning the configuration model, editor, runtime compatibility layer, record storage, and remote-management experience. It is not merely a renamed APK, and old configurations should not be assumed to work unchanged. HookNext includes an importer for SimpleHook custom configurations, but imported rules must still be reviewed, enabled, and tested.
+HookNext helps you configure Hooks and analyze runtime records for Android apps. Create rules, change arguments and return values, or observe app behavior without writing code.
 
-> Hooks change how target apps run. Use HookNext only on your own devices and apps or in environments where you have explicit authorization. Records may contain accounts, tokens, user input, file contents, or cryptographic material. Protect them accordingly. Do not use HookNext to bypass payment, access-control, anti-cheat, or other security systems.
+Configure on your phone, read comfortably on a larger screen in landscape, or manage configs and records in a browser on your local network. This repository provides the project introduction and basic tutorials, not the Android app source.
+
+## Features
+
+| What you want to do | What HookNext offers |
+| --- | --- |
+| Configure app behavior | Change return values, arguments, and fields; apply conditions |
+| Observe runtime behavior | Record method calls and enable algorithm, UI, clipboard, file, and other extensions |
+| Read and organize records | Browse categories, fold duplicates, search, filter, mark, and export |
+| Find target members | Browse DEX classes, methods, and fields; import member signatures |
+| Back up and migrate | Back up, restore, import, and share configs; migrate SimpleHook custom configs |
+| Continue on a larger screen | Landscape panes, Web tabs, extension popovers, and floating record windows |
+| Connect other tools | Use compatible MCP clients and export Frida scripts |
 
 ## Screenshots
 
-These screenshots come from the current HookNext Android client and cover the main home, configuration, extension, records, and settings flows.
+Actual screens from the current version, using only HookTest test data. Phones are shown in portrait and larger screens in landscape. Main screens with a bottom bar use the floating liquid glass style. Select a thumbnail to open the original image. Captures use the Chinese interface.
 
 <div align="center">
 <table>
 <tr>
-<td align="center"><a href="screenshots/home-extension-config.webp"><img src="screenshots/home-extension-config.webp" alt="Home extension configurations" width="220"></a><br><sub>Home · extension configurations</sub></td>
-<td align="center"><a href="screenshots/custom-hook-editor.webp"><img src="screenshots/custom-hook-editor.webp" alt="Custom hook editor" width="220"></a><br><sub>Custom hook editor</sub></td>
+<td align="center"><a href="screenshots/phone-home.webp"><img src="screenshots/phone-home.webp" alt="Config management" width="200"></a><br><strong>Config management</strong><br><sub>Manage target apps, switches, and common actions</sub></td>
+<td align="center"><a href="screenshots/phone-editor.webp"><img src="screenshots/phone-editor.webp" alt="Hook editor" width="200"></a><br><strong>Hook editor</strong><br><sub>Choose a mode and enter methods, arguments, and values</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="screenshots/extension-config-detail.webp"><img src="screenshots/extension-config-detail.webp" alt="Extension configuration details" width="220"></a><br><sub>Extension configuration details</sub></td>
-<td align="center"><a href="screenshots/settings.webp"><img src="screenshots/settings.webp" alt="Settings home" width="220"></a><br><sub>Settings home</sub></td>
+<td align="center"><a href="screenshots/phone-extension.webp"><img src="screenshots/phone-extension.webp" alt="Extensions" width="200"></a><br><strong>Extensions</strong><br><sub>Enable the recording and observation options you need</sub></td>
+<td align="center"><a href="screenshots/phone-record.webp"><img src="screenshots/phone-record.webp" alt="Record card details" width="200"></a><br><strong>Record card details</strong><br><sub>Read input, output, and call information in sections</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="screenshots/record-summary.webp"><img src="screenshots/record-summary.webp" alt="Record summary" width="220"></a><br><sub>Record summary</sub></td>
-<td align="center"><a href="screenshots/record-card-view.webp"><img src="screenshots/record-card-view.webp" alt="Record card view" width="220"></a><br><sub>Record card view</sub></td>
+<td colspan="2" align="center"><a href="screenshots/landscape-home.webp"><img src="screenshots/landscape-home.webp" alt="Landscape config management" width="520"></a><br><strong>Landscape config management</strong><br><sub>A floating liquid glass bottom bar with side-by-side editing</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="screenshots/record-detail-card-view.webp"><img src="screenshots/record-detail-card-view.webp" alt="Record detail card" width="220"></a><br><sub>Record detail card</sub></td>
-<td align="center"><a href="screenshots/record-text-view.webp"><img src="screenshots/record-text-view.webp" alt="Record text view" width="220"></a><br><sub>Record text view</sub></td>
-</tr>
-<tr>
-<td align="center"><a href="screenshots/home-custom-config-actions.webp"><img src="screenshots/home-custom-config-actions.webp" alt="Custom configuration action menu" width="220"></a><br><sub>Custom configuration action menu</sub></td>
-<td align="center"><a href="screenshots/home-custom-config-compact-menu.webp"><img src="screenshots/home-custom-config-compact-menu.webp" alt="Compact custom configuration menu" width="220"></a><br><sub>Compact custom configuration menu</sub></td>
+<td colspan="2" align="center"><a href="screenshots/landscape-records.webp"><img src="screenshots/landscape-records.webp" alt="Landscape record reading" width="520"></a><br><strong>Landscape record reading</strong><br><sub>Keep the list and details visible to search and compare</sub></td>
 </tr>
 </table>
 </div>
 
-## Contents
+<details>
+<summary>Record folding and statistics</summary>
 
-- [HookNext and SimpleHook](#hooknext-and-simplehook)
-- [Feature overview](#feature-overview)
-- [Requirements and three important concepts](#requirements-and-three-important-concepts)
-- [Installation and in-app updates](#installation-and-in-app-updates)
-- [First-time setup](#first-time-setup)
-- [Custom hook configuration tutorial](#custom-hook-configuration-tutorial)
-- [Extension configurations](#extension-configurations)
-- [Viewing and managing records](#viewing-and-managing-records)
-- [DEX browser and Smali import](#dex-browser-and-smali-import)
-- [Backup, migration, and Frida export](#backup-migration-and-frida-export)
-- [Web management and MCP](#web-management-and-mcp)
-- [Troubleshooting](#troubleshooting)
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="screenshots/landscape-record-folding.webp"><img src="screenshots/landscape-record-folding.webp" alt="Fold duplicate records" width="520"></a><br><strong>Fold duplicate records</strong><br><sub>See occurrence counts and expand each entry to inspect its time and status</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/landscape-record-statistics.webp"><img src="screenshots/landscape-record-statistics.webp" alt="Record statistics" width="520"></a><br><strong>Record statistics</strong><br><sub>Review totals, type and app distributions, and retention settings</sub></td>
+</tr>
+</table>
+</div>
 
-## HookNext and SimpleHook
+</details>
 
-HookNext is the next-generation version of SimpleHook, not an unrelated tool. Both provide configurable Java/Smali hooks, while HookNext introduces systematic upgrades:
+<details>
+<summary>Long-press actions, settings, and interface scale</summary>
 
-| Area | What changed in HookNext |
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="screenshots/phone-home-actions.webp"><img src="screenshots/phone-home-actions.webp" alt="Long-press app actions" width="200"></a><br><strong>Long-press app actions</strong><br><sub>Launch, view app info, reorder, and manage configs; restart and force stop require a privileged mode</sub></td>
+<td align="center"><a href="screenshots/phone-record-summary.webp"><img src="screenshots/phone-record-summary.webp" alt="Summary by type" width="200"></a><br><strong>Summary by type</strong><br><sub>Choose a category to browse its records</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/phone-settings.webp"><img src="screenshots/phone-settings.webp" alt="Settings" width="200"></a><br><strong>Settings</strong><br><sub>Choose a work mode and open appearance, backup, and remote access settings</sub></td>
+<td align="center"><a href="screenshots/phone-appearance.webp"><img src="screenshots/phone-appearance.webp" alt="Interface scale" width="200"></a><br><strong>Interface scale</strong><br><sub>Adjust the size for your device and reading preferences; shown at 90%</sub></td>
+</tr>
+</table>
+</div>
+
+</details>
+
+<details>
+<summary>Web workbench, extension popovers, and floating windows</summary>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="screenshots/web-workbench.webp"><img src="screenshots/web-workbench.webp" alt="Web workbench" width="520"></a><br><strong>Web workbench</strong><br><sub>Manage HookTest configs in browser tabs</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/web-extension-popover.webp"><img src="screenshots/web-extension-popover.webp" alt="Extension settings popover" width="520"></a><br><strong>Extension settings popover</strong><br><sub>Expand related options in place, then save the config</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="screenshots/web-record-windows.webp"><img src="screenshots/web-record-windows.webp" alt="Floating record windows" width="520"></a><br><strong>Floating record windows</strong><br><sub>Keep the list visible while comparing a full record with its input and output</sub></td>
+</tr>
+</table>
+</div>
+
+</details>
+
+## Tutorial navigation
+
+- [Install and activate](#install-and-activate)
+- [Run a first test with HookTest](#run-a-first-test-with-hooktest)
+- [Configure custom Hooks](#configure-custom-hooks)
+- [Configure extensions](#configure-extensions)
+- [Read and manage records](#read-and-manage-records)
+- [DEX browser and signature import](#dex-browser-and-signature-import)
+- [Back up, share, and migrate](#back-up-share-and-migrate)
+- [Web workbench and MCP](#web-workbench-and-mcp)
+- [Appearance and interface scale](#appearance-and-interface-scale)
+- [FAQ](#faq)
+
+## Install and activate
+
+HookNext supports Android 8.0 or later. Hook execution requires a compatible Xposed environment, such as LSPosed.
+
+1. Download an APK from this repository's [Releases](https://github.com/littleWhiteDuck/HookNextHome/releases) and install it.
+2. Enable HookNext in your framework manager and include your test app in its module scope.
+3. When first enabling the module, follow the framework manager's restart prompts.
+4. Open HookNext, select a suitable work mode, and complete authorization.
+
+| Mode | What you need |
 | --- | --- |
-| Configuration editor | Hook mode, value type, arguments, conditions, and field data are structured and validated before saving |
-| Value types | Values use explicit `BOOLEAN`, `INT`, `STRING`, `JSON_DATA`, `NULL`, and other types instead of relying mainly on text suffixes |
-| Member discovery | A DEX/APK/APKS browser and Java/Smali signature import reduce manual entry errors |
-| Runtime | Shared hook semantics support modern libxposed API 101/102 and the legacy Xposed API 82 path |
-| Configuration storage | Room stores the source of truth, while target-readable JSON files are synchronized copies with retryable failures |
-| Record system | Custom and extension records are separated and support search, filters, marks, details, deletion, and export |
-| Extensions | Categorized controls cover algorithms, UI, security, network, WebView, clipboard, files, exits, signatures, and HotFix |
-| Remote management | An embedded Ktor server provides a Vue web interface and permission-tiered MCP service |
-| Data tools | Complete backup/restore, HookNext config import and sharing, SimpleHook migration, and Frida JavaScript export are built in |
+| Root | Working Root access, granted to HookNext |
+| Shizuku | Shizuku running and HookNext authorized |
+| Normal | Required directory access granted when prompted; Android restrictions apply |
 
-Important migration boundaries:
+Work mode controls file access and does not replace the Xposed framework. Some frameworks let HookNext request scope additions, possibly with your approval. Otherwise, set scope manually.
 
-1. HookNext and SimpleHook use different internal configuration models. Do not copy their internal files manually.
-2. HookNext can recognize one or more SimpleHook custom configurations copied to the clipboard.
-3. Imported configuration groups are disabled by default. Exact duplicates are unselected initially but can still be selected under a stronger warning.
-4. SimpleHook extension switches, app settings, and runtime state are not migrated as equivalent settings.
-5. Explicit value types, wildcards, and conditions must be reviewed rule by rule and tested in a controlled app.
+Install a newer APK to update, or check in Settings → About. Back up first and fully restart target apps afterward.
 
-## Feature overview
+[Full guide: requirements](https://hooknext.me/en/docs/getting-started/requirements) · [Download and install](https://hooknext.me/en/docs/getting-started/download) · [Work modes](https://hooknext.me/en/docs/configuration/modes)
 
-### Custom hooks
+## Run a first test with HookTest
 
-- Replace method return values.
-- Replace one or more arguments before a call.
-- Skip a method and return `null`.
-- Change static or instance fields before or after a selected method.
-- Read or write a static field without a trigger method.
-- Record arguments, return values, both, or static/instance fields.
-- Gate a rule with argument or return-value conditions.
-- Match an exact overload or use method and argument wildcards.
-- Produce primitive values, strings, random strings, JSON-created objects, arrays or collections, or `null`.
+Start with a read-only recording rule. Install and open HookTest, confirm package `me.duck.hooktest`, and include it in HookNext's module scope.
 
-### Analysis and management
+1. Open Add on HookNext Home and choose HookTest, or open its card if already listed.
+2. Add a Hook with the values below.
+3. Enable the rule, save the app config, check that writing succeeded, and enable the app switch on Home.
+4. Fully close and reopen HookTest. Its Home basic Hook checks call this method.
+5. Return to HookNext Records, refresh, find HookTest by app, and open the return-value record.
 
-- Browse classes, methods, and fields from installed apps, APK, APKS, or DEX files.
-- Search records, group them by type or app, mark, delete, inspect, and export the current group/filter result.
-- Synchronize configurations and read records in Root, Shizuku, or Normal mode.
-- Back up configurations and settings manually or automatically and restore ZIP snapshots.
-- Import configs from the clipboard, files, Android shares, or HTTPS URLs, then resolve conflicts from a preview.
-- Select and share one or more HookNext custom configs.
-- Export selected custom configurations as Frida JavaScript.
-- Manage configurations, extensions, and records from the same device or a trusted LAN browser.
-- Expose HookNext tools to compatible clients through read-only, read/write, or full-access MCP tiers.
-- Check GitHub stable releases automatically or manually, then install an APK only after verification.
-
-## Requirements and three important concepts
-
-### 1. Android version
-
-HookNext currently requires Android 8.0 (API 26) or later. Actual compatibility also depends on the ROM, Xposed framework, storage restrictions, and target-app implementation.
-
-### 2. Xposed runtime
-
-Hooks are executed by an Xposed runtime. HookNext currently supports:
-
-- Modern libxposed API 101/102.
-- A legacy Xposed API 82 compatibility path.
-
-Enable HookNext in a compatible Xposed manager and add each target app to the module scope. Modern service APIs may let HookNext assist with scope synchronization. Legacy frameworks and runtimes without the required service capability need manual scope management in the framework manager.
-
-### 3. Work mode
-
-Work mode controls configuration files, record files, and selected app operations. It does not replace Xposed:
-
-| Mode | Intended environment | Main purpose | Notes |
-| --- | --- | --- | --- |
-| Root | A device with root access | High-privilege file and process operations through libsu | Root is requested on first use; grant it only to a trusted build |
-| Shizuku | Shizuku is installed and running | Authorized file and process operations over IPC | Reconnect or grant permission again after Shizuku restarts or authorization expires |
-| Normal | No Root/Shizuku, or ordinary access is preferred | Allowed direct access on Android 10 and below; SAF directory access on Android 11+ | Follow the prompt to grant directories such as `Android/media`; system restrictions still apply |
-
-A hook rule is expected to have the same meaning in every work mode. The modes mainly change how HookNext synchronizes configuration to the target process, reads records, and performs helper operations such as launch or force-stop.
-
-## Installation and in-app updates
-
-For the initial installation, obtain the APK from this repository's [Releases](https://github.com/littleWhiteDuck/HookNextHome/releases) page. After installation, you can check manually under Settings → About. Automatic checks are enabled by default and run only when HookNext is opened. The last-check time is stored locally, limiting update requests to once every 24 hours. When a newer stable release is found, Settings and About display an update indicator.
-
-If a GitHub Release contains a verifiable APK, you can download it from GitHub or a third-party mirror such as `wget.la`, `cdn.gh-proxy.org`, or `fastgit.cc`, or open the Release page in a browser. A mirror receives the original download URL, so choose one according to your network conditions and trust requirements. Files returned by mirrors still go through the same verification.
-
-After download, HookNext checks the Release asset metadata, file size, official SHA-256, APK format, application package, signing certificate, and version code. It invokes the Android package installer only after every check passes. Android may first require permission to install unknown apps. A verified cached APK can be reused, while stale APKs and incomplete downloads are cleaned automatically.
-
-Automatic checks do not automatically download or silently install an update. If a Release has no verifiable APK, verification fails, or the installed app uses a different signing certificate, open the Release page and verify the source manually.
-
-## First-time setup
-
-1. Download a trusted APK from this repository's [Releases](https://github.com/littleWhiteDuck/HookNextHome/releases) page and install it.
-2. Enable the HookNext module in a compatible Xposed manager.
-3. Add only the apps you intend to test to HookNext's module scope.
-4. Open HookNext, select `Root`, `Shizuku`, or `Normal` in Settings, and complete the requested authorization.
-5. Return to Home, create a custom configuration, and select the target app.
-6. Start with a record-only rule to verify member matching before adding a rule that changes behavior.
-7. Save. If HookNext reports that the data was saved but not written to the configuration file, fix the permission or directory issue and retry synchronization.
-8. Fully stop and restart the target app, trigger the relevant feature, and inspect Records.
-
-HookNext saves configurations to its database first and then synchronizes target-readable JSON files. A successful database save is not rolled back if file synchronization fails. This distinction explains why “saved” does not always mean that the target process has already received the new configuration.
-
-## Custom hook configuration tutorial
-
-### Recommended workflow
-
-For an unfamiliar target method:
-
-1. Confirm the class, method, arguments, and return type with the DEX browser or a Smali signature.
-2. Start with “Record arguments and return value”; do not change behavior yet.
-3. Restart the target app and trigger the feature once.
-4. Verify the actual values and stack trace in Records.
-5. Narrow the rule to an exact overload and add conditions if needed.
-6. Only then switch to return, argument, or field modification.
-7. Change one variable at a time. Disable the rule and restart immediately if the app becomes unstable.
-
-All examples below refer to a fictional local test app:
-
-```java
-package me.example.demo;
-
-public final class DemoService {
-    public static String environment = "production";
-    private boolean debugPanelVisible = false;
-
-    public boolean isDemoFeatureEnabled() {
-        return false;
-    }
-
-    public String buildGreeting(String name, int repeat) {
-        return "Hello " + name;
-    }
-
-    public Profile loadLocalProfile(String id) {
-        return new Profile(id, "Guest");
-    }
-
-    public void initialize() {
-        debugPanelVisible = false;
-    }
-}
-```
-
-The snippets explain configuration fields only. They are not real apps or Java/Xposed source templates.
-
-### Parts of a rule
-
-| Item | Meaning |
+| Field | Value |
 | --- | --- |
-| Enabled | Per-rule switch; the app configuration itself must also be enabled |
-| Hook mode | Return, argument, field, interception, or record action |
-| Class name | Fully qualified owner of the trigger method, such as `me.example.demo.DemoService` |
-| Method name | A regular name, constructor `<init>`, or wildcard `*` |
-| Argument types | Identify the exact overload; order and count must match |
-| Conditions | String conditions evaluated against selected arguments or the return value |
-| Replacement value | Explicitly typed value written to an argument, return value, or field |
-| Field details | Field owner, name, and hook point; used only in field modes |
-| Memo | Maintenance note with no runtime matching effect |
+| Hook mode | Record return value |
+| Class name | `me.duck.hooktest.MainActivity` |
+| Method name | `getReturnValue` |
+| Parameter types | Leave empty (no arguments) |
 
-Use the class that actually declares each class member, method, or field. Exact lookup currently targets declared members and does not automatically walk the superclass hierarchy. Obfuscated names must also match the installed target version.
+With only this recording rule enabled, the result is `defaultValue` or “默认的返回值”, depending on HookTest's interface language. If other test configs are present, first disable rules that replace this method's return value. Use the DEX browser to confirm the member if your HookTest version differs.
 
-### The ten hook modes
+**Check the save result:** “saved but not written to the config file” means your edits are retained. Check work mode and authorization, retry synchronization, then fully restart the target after writing succeeds.
 
-| Mode | Timing | Changes behavior | Main purpose |
-| --- | --- | --- | --- |
-| Replace return value | Before the call without a return condition; after it with one | Yes | Replace a method result |
-| Replace arguments | Before the call | Yes | Replace one or more arguments |
-| Break method execution | Before the call | Yes | Skip the original method and return `null` |
-| Change static field | Immediately, or before/after a trigger method | Yes | Write a static field |
-| Change instance field | Before/after a trigger method | Yes | Write a field on the current object |
-| Record return value | After the call | No | Store the method result |
-| Record arguments | After the call | No | Store call arguments |
-| Record arguments and return value | After the call | No | Store both arguments and result |
-| Record static field | Immediately, or before/after a trigger method | No | Read a static field |
-| Record instance field | Before/after a trigger method | No | Read a field on the current object |
+[Full guide: first HookTest test](https://hooknext.me/en/docs/getting-started/first-hook)
 
-#### Replace return value
+## Configure custom Hooks
 
-Goal: make the test method `isDemoFeatureEnabled()` return `true`.
+Confirm the target member and actual data before choosing an operation. Long-press an app card for common actions; restart and force stop require a suitable privileged work mode.
 
-```text
-Mode: Replace return value
-Class: me.example.demo.DemoService
-Method: isDemoFeatureEnabled
-Arguments: none
-Value type: BOOLEAN
-Value: true
-```
-
-Without a return condition, HookNext sets the result before invocation and skips the original method. This avoids its side effects, but also means that logging, state updates, and I/O in that method never run.
-
-With a return condition, the original method must run first. HookNext checks the original result after the call and replaces it only when the condition matches. One example is replacing the value only when the original result is `false`.
-
-Do not use return replacement on constructors or `void` methods. `NULL` can be valid for reference types, but returning `null` from a primitive-return method may fail during unboxing or crash the target app.
-
-#### Replace arguments
-
-Goal: replace only the second argument of `buildGreeting(String, int)` with `3`.
-
-```text
-Mode: Replace arguments
-Class: me.example.demo.DemoService
-Method: buildGreeting
-Argument 0 type: java.lang.String
-Argument 0 replacement: not set
-Argument 1 type: int
-Argument 1 value type: INT
-Argument 1 replacement: 3
-```
-
-Arguments are changed before the original method runs. An argument without a replacement still identifies the overload but keeps its runtime value. The explicit value type must be compatible with the target parameter.
-
-Add an `Equal / demo` condition to argument 0 to change argument 1 only when the first runtime value is `demo`. Multiple configured conditions must all match.
-
-#### Break method execution
-
-This mode skips the original method before invocation and returns `null`. It has no replacement-value field.
-
-It is most suitable for controlled test methods returning references or `void`. A primitive-return method may fail while unboxing `null`. Skipping constructors, initialization, locks, resource release, or state commits can also corrupt app state. Prefer a correctly typed return replacement and a narrow condition in those cases.
-
-#### Change a static field
-
-Goal: set `DemoService.environment` to `staging`.
-
-An immediate static-field rule has no trigger method:
-
-```text
-Mode: Change static field
-Hook point: Not set
-Field owner: me.example.demo.DemoService
-Field name: environment
-Value type: STRING
-Value: staging
-```
-
-HookNext attempts the write once when the configuration is loaded. If the app overwrites the field later, select a trigger method and use the Before or After hook point.
-
-#### Change an instance field
-
-An instance field belongs to an object and therefore requires one of that object's methods or constructors as a trigger. To show the test panel after `initialize()`:
-
-```text
-Mode: Change instance field
-Class: me.example.demo.DemoService
-Method: initialize
-Arguments: none
-Hook point: After method execution
-Field name: debugPanelVisible
-Value type: BOOLEAN
-Value: true
-```
-
-Instance-field modes cannot use an unset hook point. Choose After when the original method initializes the field, or Before when the method itself must observe the replacement.
-
-#### The five record modes
-
-“Record return value,” “Record arguments,” and “Record arguments and return value” write after method execution, so they capture the argument array and result as they exist at the end of the call. A static field can be recorded immediately or around a trigger method. An instance field must be recorded before or after a method on the current object.
-
-Record rules do not intentionally change results, but serializing complex objects, collecting stack traces, and writing high-frequency records still add overhead. Start with an exact method and argument list rather than recording every method in a class.
-
-### Value types
-
-HookNext uses explicit value types:
-
-| Type | Input and purpose |
+| Goal | Modes to choose |
 | --- | --- |
-| `BOOLEAN` | `true` or `false` |
-| `BYTE` / `SHORT` / `INT` / `LONG` | Integer text such as `42` or `-1` |
-| `FLOAT` / `DOUBLE` | Floating-point text such as `3.14` |
-| `CHAR` | One character |
-| `STRING` | Literal string; empty input means an empty string |
-| `RANDOM_STRING` | Charset, length, and every-call, stable-reuse, or timed-refresh strategy |
-| `JSON_DATA` | A target class name plus object or array JSON, constructed with the target ClassLoader, reflected type information, and Gson |
-| `NULL` | `null`; only use it where the target type permits it |
+| Observe a method call | Record return value, arguments, or both |
+| Adjust method behavior | Change return value or arguments |
+| Skip the original method | Break execution (returns `null`; confirm the target can accept it) |
+| Change fields | Set static or instance field values |
+| Observe fields | Record static or instance field values |
 
-`JSON_DATA` accepts both object roots `{}` and array roots `[]`. For a structurally simple object that Gson can create, specify its target class directly:
+### From recording to replacement
 
-```java
-public final class Profile {
-    public String id;
-    public String name;
-}
-```
+Once the recording example works, try a return-value rule in HookTest. Use the same class, method, and empty parameter list, choose the return-value replacement mode, set value type to `STRING`, and enter `HookNext demo`. Save, verify writing, fully restart HookTest, and inspect the matching check.
 
-```text
-Mode: Replace return value
-Target: loadLocalProfile(java.lang.String)
-Value type: JSON_DATA
-Target class: me.example.demo.Profile
-JSON: {"id":"local-001","name":"Test User"}
-```
+Return-value replacement can skip the original method and affect behavior. Use this example only in a test app. Disable the rule afterward to resume recording or test other scenarios.
 
-Return values, arguments, instance fields, and static fields can all use `JSON_DATA`. When a target member retains a concrete generic signature such as `List<Profile>`, HookNext reads its reflected `Type` and uses the element type to parse a non-empty collection:
+### When filling a rule
 
-```text
-Target method declaration: java.util.List<me.example.demo.Profile>
-Value type: JSON_DATA
-Target class: java.util.ArrayList
-JSON: [{"id":"local-001","name":"Test User"}]
-```
+- Match the real class, method, argument count, and argument types, especially overloads.
+- For argument replacement, choose the correct position and a compatible value type.
+- Choose explicit types for strings, booleans, numbers, `null`, and JSON data instead of relying on text alone.
+- Instance fields must be bound to an object's method or constructor. Choose before or after execution as needed.
+- Use argument or return-value conditions to narrow matches. Start with equality and check the actual values in Records.
+- Ordering comparisons use strings and must not be treated as numeric ranges. Wildcards also broaden matches; begin with exact members.
 
-The configured class selects a compatible concrete implementation such as `ArrayList` or `LinkedList`, while the target signature supplies `Profile` and nested generic information. If only a raw type is available, a type variable is unresolved, or generic information cannot be read, parsing falls back to the configured raw class. For legacy compatibility, the default empty object `{}` is converted to `[]` only for recognized collection classes; non-empty JSON is never rewritten.
+[Full guide: create a rule](https://hooknext.me/en/docs/custom-hook/create) · [Hook modes](https://hooknext.me/en/docs/custom-hook/modes) · [Conditions](https://hooknext.me/en/docs/custom-hook/conditions) · [JSON data](https://hooknext.me/en/docs/custom-hook/json-data)
 
-Objects that require custom deserialization, system handles, Binder, Context, or special construction flows still may not be created correctly by Gson. A conversion failure produces an error record; disable the rule and verify the target type, generic signature, and JSON shape.
+## Configure extensions
 
-### Methods, constructors, and wildcards
+Extensions provide common observation and adjustment options without entering individual method names.
 
-- `methodName = <init>` matches a constructor.
-- `methodName = *` matches any declared method in the class; synthetic methods are excluded.
-- `*` in one argument position matches any type at that position, while the argument count still has to match. That position cannot have a replacement, but it may have a condition.
-- A single `**` argument entry matches any argument list.
-- `<clinit>` cannot be configured.
+1. Add HookTest or another authorized test app on the Extensions page.
+2. Enable the app's extension switch and the specific features you need. Sub-options alone do not work with the main switch off.
+3. Expand sub-settings to choose stack traces, Base64, Hex, and size limits as needed.
+4. Save, check writing, fully restart the target, run one test, then refresh Records.
 
-For example, `*(**)` approximates “all declared methods in this class.” It is a broad, high-risk, high-overhead rule that may hit lifecycle, thread, I/O, and internal bridge methods. Use it only briefly in an isolated test, then replace it with an exact signature.
-
-### Argument and return conditions
-
-Available operators are:
-
-```text
-Equal (=)
-NotEqual (!=)
-Greater (>)
-GreaterOrEqual (>=)
-Less (<)
-LessOrEqual (<=)
-MatchRegex (Regex)
-```
-
-HookNext converts an argument or result to a string before comparing it. The expression direction is “entered condition value `operator` runtime value,” matching the preview shown by the editor. `Greater` and `Less` currently perform lexicographical string comparison, not numeric comparison. For example, an entered value of `"10"`, operator `<`, and runtime value `"2"` match. Regular expressions use Kotlin `Regex` syntax and are validated before saving.
-
-Every configured condition must match before a rule proceeds. Return conditions apply only to Replace return value, Record return value, and Record arguments and return value. Because an original result is required, a return-replacement rule with a return condition cannot skip the original method.
-
-### Complete example: record first, then modify conditionally
-
-Suppose the test method is:
-
-```java
-public String buildGreeting(String name, int repeat) {
-    return "Hello " + name;
-}
-```
-
-First add a record rule:
-
-```text
-Mode: Record arguments and return value
-Class: me.example.demo.DemoService
-Method: buildGreeting
-Argument types: [java.lang.String, int]
-```
-
-Save, restart the target app, and invoke it once. Verify arguments 0 and 1, the return value, and the stack trace in Records.
-
-Then add a modification rule:
-
-```text
-Mode: Replace return value
-Class: me.example.demo.DemoService
-Method: buildGreeting
-Argument types: [java.lang.String, int]
-Argument 0 condition: Equal / demo
-Value type: STRING
-Value: Hello from HookNext
-```
-
-The result is now replaced only when `name.toString() == "demo"`. Argument conditions can be evaluated before invocation, so a matching call skips the original method when no return condition is present.
-
-## Extension configurations
-
-Extensions provide predefined hooks for common framework and system APIs. Both the master “Enable extension” switch and each feature switch must be enabled. A child switch has no effect while the master switch is off.
-
-| Category | Configurable capabilities |
+| Common category | Purpose |
 | --- | --- |
-| Basic | Hook activation toast; extension record switch, cache, per-record size, stack trace, Base64, and hex rendering |
-| Algorithms | Base64 encode/decode, message digest, HMAC, and Cipher records, with digest/HMAC/Cipher algorithm-family filters |
-| UI | Record or adjust Dialog, Toast, and PopupWindow; block Dialog by keyword or View ID; record click callbacks |
-| Security | Filter accelerometer, gyroscope, and motion sensors; block common contact queries; hide common ADB status reads |
-| JSON | Record `JSONObject` and `JSONArray` creation or writes |
-| Other | Record signature reads, configure signature replacement, record/block/filter clipboard access, monitor files, record Intent and Application entry, intercept exits, and record uncaught exceptions |
-| Network | Return “not detected” through common VPN-detection paths |
-| WebView | Record `loadUrl` URLs/headers and force WebView debugging on |
-| HotFix | Experimental DEX patch loading; failures are always recorded, while Applied and No Patch records are optional |
+| Algorithms | Inspect input and output for Base64, digests, HMAC, and encryption |
+| UI | Observe Toasts, dialogs, popups, and click information |
+| Data | Observe JSON, clipboard, file, Intent, and related operations |
+| Other adjustments | Choose signature, WebView, and related options for your test |
 
-Extensions target common Android API paths. They cannot guarantee coverage of custom implementations, native code, reflection, or vendor modifications. Broader coverage increases both overhead and compatibility risk.
+Enable only one or two options initially and confirm the result before expanding. App implementations differ, so extensions cannot cover every call.
 
-To use HotFix, enable both the extension master switch and Enable hot fix for the target app, place `.dex` patches in the Dex path shown on that screen, then fully stop and restart the target app. Failures are always recorded. Enable Record normal results only when Applied and No Patch records are also useful.
+[Full guide: extensions](https://hooknext.me/en/docs/extensions) · [Recording options and sub-settings](https://hooknext.me/en/docs/extensions/settings)
 
-HotFix is experimental and depends on Android version, ClassLoader behavior, compiler optimization, and target-app structure. During staging, HookNext validates DEX magic, file counts, sizes, and source consistency while copying patches into the target app's private `code_cache`; it then marks them read-only, verifies permissions, and only then attempts injection. The cache also binds a patch to fingerprints of the target's current base and split APKs. If the target app changes while the patch source remains unchanged, loading is rejected until the patch is copied or replaced again to bind it explicitly to the new version. This prevents an old patch from being applied accidentally, but it does not prove that the patch is compatible with the new target.
+## Read and manage records
 
-## Viewing and managing records
+Target apps generate records; refresh in HookNext to import and read them. For one test:
 
-Records are divided into Custom Hook and Extension Hook sources. The Records UI can:
+1. Browse by app or type, then narrow the list with keywords, read status, or marks.
+2. Open a record and use card view to inspect input, output, time, and related call information.
+3. Enable Fold duplicate records in list display options to see counts and expand individual occurrences.
+4. Mark important content, select the export scope you need, and save readable text or JSON.
+5. Use the record menu to clean up. Manual deletion provides an undo action in the interface.
 
-- Summarize by record type or app.
-- Search by keyword and filter read, unread, marked, or unmarked entries.
-- Show structured details, raw content, stack traces, and encoded representations.
-- Mark entries and delete one record, a group, all read records, or everything.
-- Export the current group/filter result in a readable format or as raw JSON containing all fields.
+Folding changes display without discarding repeated records. Each occurrence keeps its own time, read status, and marks. Deleting local records does not stop the target app from producing new ones.
 
-Custom and extension records have separate output settings. Stack traces, Base64, hex, and large-object serialization can significantly increase storage use. Disable unneeded representations and use a reasonable truncation length for high-frequency methods.
+Record statistics is a separate view showing totals, deduplicated groups, unread and marked counts, type and app distributions, and retention settings. It differs from the Records page's summary by type.
 
-Target processes write records to sharded files, and HookNext reads them into its local database. If no record appears, check both whether the hook matched and whether the current work mode can read the target app's record directory.
+[Full guide: records](https://hooknext.me/en/docs/records) · [Export records](https://hooknext.me/en/docs/records/export)
 
-## DEX browser and Smali import
+## DEX browser and signature import
 
-The DEX browser reads classes, methods, and fields from installed apps, `.apk`, `.apks`, or `.dex` files and sends a selected member to the editor. This is safer than manual entry for overloaded methods.
+Open the DEX browser in the editor and choose an installed app or an APK, APKS, or DEX file. Browse packages and classes, check methods, fields, arguments, and types, then bring a member back to the editor.
 
-The editor also accepts Smali/JVM member signatures such as:
+You can also paste a member signature. Check the recognized values before applying it to a rule. A signature helps locate a member but does not guarantee a match; verify it again after an app update.
 
-```text
-Lme/example/demo/DemoService;->buildGreeting(Ljava/lang/String;I)Ljava/lang/String;
-```
+[Full guide: DEX browser](https://hooknext.me/en/docs/configuration/backup#dex-browser) · [Member signatures and wildcards](https://hooknext.me/en/docs/custom-hook/wildcards)
 
-It normalizes that signature to:
-
-```text
-Class: me.example.demo.DemoService
-Method: buildGreeting
-Arguments: [java.lang.String, int]
-Return type: java.lang.String
-```
-
-Common conversions:
-
-| JVM/Smali | Java |
-| --- | --- |
-| `I` | `int` |
-| `Z` | `boolean` |
-| `Ljava/lang/String;` | `java.lang.String` |
-| `[B` | `byte[]` |
-| `[[Ljava/lang/String;` | `java.lang.String[][]` |
-
-Constructors, arrays, object descriptors, field staticness, and `void` are validated during import. A plain field signature does not encode staticness, so the editor asks you to confirm whether the rule should use a static- or instance-field mode.
-
-## Backup, migration, and Frida export
+## Back up, share, and migrate
 
 ### Backup and restore
 
-After selecting `Documents/HookNext` under Settings → Backup and restore, you can:
+Choose a directory in Settings → Backup and restore, create a manual backup, or enable automatic backups. Backups include configs and the app settings within their scope, not runtime records, target-app data, or APKs. Export records separately.
 
-- Create a ZIP snapshot of custom configurations, extension configurations, and settings.
-- Trigger automatic backups after changes, using automatic, hourly, or daily granularity for the latest backup.
-- Select and restore a ZIP from the current directory.
+Review the restore preview and back up your current state first. **A full restore replaces current configs and included settings; it is not a merged config import.**
 
-A complete restore first shows a read-only preview, then replaces current custom configurations, extension configurations, and settings. It is not a merge: existing configs absent from the backup are removed. Create a snapshot of the current state first and restore only trusted backups.
+### Import, share, and migrate from SimpleHook
 
-### Importing and sharing HookNext configs
+- Use config sharing or export when sharing selected rules.
+- Preview clipboard, file, shared-content, or HTTPS imports and check package names, rules, and conflicts.
+- Exact duplicates are unselected by default. For different configs of the same app, explicitly choose whether to keep or replace them.
+- For SimpleHook migration, copy its custom configs and select the matching import option in the backup tools. Review, import, check each rule, enable and save it, confirm scope, and restart to test. Review extensions and environment settings separately.
 
-On Android, Home imports from the clipboard or an HTTPS URL, while text and files shared by other apps enter the same preview flow. Settings → Backup and restore can also open a JSON or config-exchange ZIP file directly. The web interface accepts pasted JSON or a selected JSON file and uses the same conflict rules. Before import, the preview shows format, app, rule count, installation status, and conflict type:
+### Export Frida scripts
 
-- Exact duplicates are unselected by default. Select one manually under the stronger warning only when it should be imported anyway.
-- When a different config already targets the same package, explicitly choose Keep as new or Replace latest.
-- If the target app is not installed, the config is saved only in HookNext's database; no target directory, synchronized file, or scope request is created.
+Choose Export to Frida script in the backup tools, select custom configs, and save the generated files. Review skipped entries in the export summary and verify the result in your own Frida environment. **Frida script export is available today** and is separate from the Frida integration on the roadmap.
 
-Sharing packages selected custom configs as a config-exchange ZIP containing semantic config data only. It excludes database IDs, app settings, and temporary state. A complete-backup ZIP always follows the replacement restore flow above and cannot be merged as an ordinary config import.
+[Full guide: backup and migration](https://hooknext.me/en/docs/configuration/backup) · [Frida export](https://hooknext.me/en/docs/configuration/frida-export)
 
-### Migrating from SimpleHook
+## Web workbench and MCP
 
-1. In SimpleHook, copy one or more custom configurations to the clipboard.
-2. Open Settings → Backup and restore in HookNext.
-3. Select Import SimpleHook configurations.
-4. Review recognized items and duplicate markers, then select what to import.
-5. Inspect every class, argument list, value type, field, and wildcard after import.
-6. Imported configuration groups are disabled by default. Enable and save them manually after review.
-7. Confirm Xposed scope, restart the target app, and test a small surface first.
+### Use your browser
 
-The importer covers SimpleHook custom hook modes, including its JSON-return and random-string forms. Unsupported legacy features, extension configuration, and environment settings must be configured again in HookNext.
+1. Open Settings → LAN Web access, choose access scope, port, and password, then start the service.
+2. From a computer, use the displayed LAN address and the same trusted network as your phone.
+3. Edit configs in tabs, open extension settings popovers, or inspect records.
+4. Choose Open in new floating window in a record's action menu. Fields also offer Open in a floating view. Move and resize windows to compare content.
+5. After saving, check writing, fully restart the target app, and refresh Records to verify.
 
-### Frida script export
+`127.0.0.1` refers only to the Android device itself and is not a connection address for another computer. Set an access password for LAN use and stop the service when finished.
 
-The Backup and restore screen can generate Frida JavaScript from selected custom configurations. The result is editable generated code, not an unconditional compatibility guarantee for every mode or target. Review class-loading timing, overloads, value types, and exception handling before running it.
+### Connect an MCP client
 
-## Web management and MCP
+Enable MCP in its settings, start with read-only access, and copy MCP config from beside the address into a compatible client. Increase authorization only when you need to edit. Connection configs may contain a token; do not publish them.
 
-### Web management
+[Full guide: LAN Web](https://hooknext.me/en/docs/remote-access/web) · [MCP setup](https://hooknext.me/en/docs/remote-access/mcp-client)
 
-Under Settings → LAN web access, select a port, access scope, and password, then start the foreground service.
+## Appearance and interface scale
 
-- Localhost limits access to the Android device itself.
-- LAN exposes the displayed LAN address to computers or phones on the same network.
-- The web interface shows status, manages custom and extension configurations, and browses, marks, or deletes records.
-- Ports must be in `1024–65535`; changing server settings may require a restart.
+Choose a theme, bottom bar, and interface scale in Settings → Appearance and interaction. Scale ranges from **80%–110%**, with **100%** as the default. Try 90% and adjust for your device and reading preferences. This affects HookNext only, not Android or other apps.
 
-Use LAN mode only on a trusted network and enable a password. Do not expose the port directly to the public internet. Android may also require notification permission and unrestricted background execution for reliable service operation.
+The floating liquid glass bottom bar requires Android 13 or later. Other systems can use the available styles.
 
-### MCP
+[Full guide: appearance](https://hooknext.me/en/docs/configuration/appearance)
 
-The MCP endpoint is `/mcp` under the selected web address. It supports three permission tiers:
+## FAQ
 
-| Tier | Capabilities |
+| Issue | What to check first |
 | --- | --- |
-| Read-only | Query status, apps, configurations, and records |
-| Read/write | Read-only plus enabling, disabling, and updating configurations and extensions |
-| Full access | Read/write plus destructive actions such as deleting records, force-stopping apps, and changing work mode |
+| A saved config has no effect | Rule and app switches, write result, scope, and a full target-app restart |
+| Root or Shizuku works, but Hooks do not | Work mode does not replace the framework; check module activation and target scope |
+| No records | Trigger the target action, refresh, and check recording options and file access |
+| Missing class or method | Use DEX to check the target version, class, argument types, and overload |
+| The app fails after a change | Disable the rule, check value types and error records, and start again with recording |
+| Too many records or slow performance | Narrow the target, disable unnecessary sources, and adjust size and retention limits |
+| Normal mode cannot access files | Reauthorize the required directory, check system restrictions, or choose another available mode |
+| A computer cannot open Web | Check service status, network, LAN address, port, and client isolation |
+| Configs disappeared after restoring | A full restore replaces configs; back up and review the preview first |
 
-Copy the generated MCP client configuration from Settings instead of entering tokens manually. Copy a new configuration after the password changes or a token expires. Without a web password, any device able to reach the service may be able to use the selected capabilities. Do not expose MCP on an untrusted network, especially at Full access.
+For help, provide HookNext and Android versions, framework, work mode, target-app version, and redacted error records.
 
-## Troubleshooting
+[Full guide: FAQ](https://hooknext.me/en/docs/troubleshooting/faq) · [Troubleshooting steps](https://hooknext.me/en/docs/troubleshooting/steps)
 
-### A saved configuration has no effect
+## Full user guide
 
-Check these in order:
+| Topic | Website |
+| --- | --- |
+| Installation and a first test | [Get started](https://hooknext.me/en/docs/getting-started) |
+| Custom rules, modes, and values | [Custom Hooks](https://hooknext.me/en/docs/custom-hook) |
+| Extensions and sub-settings | [Extensions](https://hooknext.me/en/docs/extensions) |
+| Records, folding, and statistics | [Records](https://hooknext.me/en/docs/records) |
+| Backups and migration | [Backup and import](https://hooknext.me/en/docs/configuration/backup) |
+| Browser and AI clients | [Remote access](https://hooknext.me/en/docs/remote-access) |
 
-1. HookNext is enabled in the Xposed manager.
-2. The target app is in module scope; legacy runtimes generally require manual scope management.
-3. Both the app configuration and individual rule are enabled.
-4. Saving did not report a file-write failure or unavailable work mode.
-5. Class, method, argument count, and argument types match the exact overload.
-6. The target app was fully stopped and restarted, not merely sent to the background.
-7. Error records do not report class, method, field, or value-conversion failures.
+## In development
 
-### Root or Shizuku works, but no hook runs
+- **Rhino scripting:** write more flexible Hook logic in JavaScript.
+- **Frida integration:** connect configs and Frida script workflows more closely.
 
-Root, Shizuku, and Normal are file and helper-operation modes. They do not install or replace Xposed and do not automatically put the target app into module scope.
+Frida script export is already available. Priorities may change and no release dates are promised. See the [roadmap](https://hooknext.me/en/docs/roadmap).
 
-### A condition compares values unexpectedly
+## About
 
-Conditions convert values to strings. `Greater` and `Less` are lexicographical rather than numeric. For numeric ranges, use an unambiguous string representation or implement the logic in controlled test code or a purpose-built hook.
+HookNext builds on [SimpleHook](https://github.com/littleWhiteDuck/SimpleHook)'s idea of expressing Hooks through configs, with improvements to editing, records, and remote use. SimpleHook custom configs can be migrated but still require review and testing.
 
-### Break method execution crashes the app
-
-Break returns `null`. Primitive returns, constructors, and methods whose side effects are required may not tolerate it. Use a correctly typed return replacement and narrow argument conditions instead.
-
-### JSON data conversion fails
-
-Confirm that the target process can load the class, the JSON root and fields match the target structure, and the configured class is compatible with the return, argument, or field type. Concrete generic signatures are used to parse collection elements; raw types or unresolved type variables may produce generic values such as maps. System objects, Context, Binder, and objects with special creation flows are usually poor candidates.
-
-### HotFix reports Target app not bound or Target app changed
-
-Target app not bound usually means the patch came from an older cache and has not been bound to the current APK. Target app changed means the base or a split APK changed while the patch source did not. Verify that the patch still targets the installed app version, then copy or replace it again in the Dex path and restart the target. Do not bypass the fingerprint check to keep using an old cache.
-
-### Records grow quickly or the app becomes slow
-
-Avoid `*(**)`, disable unnecessary algorithms, stack traces, Base64, and hex output, target an exact method, reduce per-record size, and clean old records regularly.
-
-### Normal mode cannot read or write files
-
-Android 11+ applies stricter storage rules. Grant the correct SAF directory again when prompted. If access remains unavailable, choose Shizuku or Root only after understanding their permission implications.
-
-### A computer cannot open the web interface
-
-Confirm that the server is running, LAN rather than Localhost is selected, both devices are on the same network, the port is available, and no firewall, VPN, guest-network isolation, or background restriction is blocking access.
-
-## Compatibility and responsible use
-
-- Xposed hooks depend on implementation details. App updates, obfuscation, dynamic loading, native code, and vendor ROMs can invalidate working rules.
-- Broad hooks, field modification, signature replacement, exit interception, and HotFix can destabilize a target. Back up first and test in a recoverable environment.
-- HookNext can validate only part of the static type relationship. Assignment happens in the target process, and runtime failures are written as error records.
-- This guide describes the current HookNext implementation. Names and capabilities may evolve; the installed app and latest release notes are authoritative for a specific version.
-
-When reporting a problem, include the HookNext version, Android version, Xposed framework and API version, work mode, whether the target is in scope, and a sanitized error record. Never publish tokens, signatures, account data, or complete sensitive call contents.
+Use only on apps and devices you own or are authorized to test. Features depend on your installed version and release notes. Back up before upgrading and remove credentials and private data before sharing.
